@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Ask Twice</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<a class="skip" href="#hook">Skip to start</a>
+<main>
+
+<section id="hook" aria-labelledby="hook-h">
+  <p class="eyebrow">Never Ask Twice</p>
+  <h1 id="hook-h">A repeat customer never explains the same problem twice.</h1>
+  <p class="big"><span class="num" data-bind="hook.first">…</span> questions the first time.<br><span class="num accent" data-bind="hook.repeat">…</span> on the repeat.</p>
+  <p class="note" id="hook-note">Measured by code across <span data-bind="hook.groups">…</span> repeated-issue groups in <span data-bind="hook.tickets">…</span> synthetic tickets, with rule-based agents. Not real customers.</p>
+  <button id="start" class="btn" disabled>Watch it happen</button>
+  <noscript><p class="note">This demo needs JavaScript. It runs fully offline, nothing leaves your machine.</p></noscript>
+</section>
+
+<section id="s1" class="step" aria-labelledby="s1-h" hidden>
+  <p class="eyebrow">1 · A first ticket arrives</p>
+  <h2 id="s1-h" tabindex="-1">Memory is empty, so the agent has to ask.</h2>
+  <div class="card" id="s1-ticket"></div>
+  <button id="s1-run" class="btn">Intake agent: search memory first</button>
+  <div id="s1-out" class="out" role="status" aria-live="polite"></div>
+  <button id="s1-next" class="btn ghost" hidden>The job gets fixed. Next</button>
+</section>
+
+<section id="s2" class="step" aria-labelledby="s2-h" hidden>
+  <p class="eyebrow">2 · A human decides what gets remembered</p>
+  <h2 id="s2-h" tabindex="-1">A fix is proposed. It is not saved until someone approves it.</h2>
+  <div class="card" id="s2-fix"></div>
+  <p class="badge pending" id="s2-badge">Pending: not in shared memory</p>
+  <div class="row">
+    <button id="s2-try" class="btn ghost">Try to save without approval</button>
+    <button id="s2-approve" class="btn">Approve as a human</button>
+  </div>
+  <div id="s2-out" class="out" role="status" aria-live="polite"></div>
+  <button id="s2-next" class="btn ghost" hidden>Time passes. Same issue returns. Next</button>
+</section>
+
+<section id="s3" class="step" aria-labelledby="s3-h" hidden>
+  <p class="eyebrow">3 · The same issue returns</p>
+  <h2 id="s3-h" tabindex="-1">A different agent picks it up, and already knows.</h2>
+  <div class="card" id="s3-ticket"></div>
+  <button id="s3-run" class="btn">Follow-up agent: search memory first</button>
+  <div id="s3-out" class="out" role="status" aria-live="polite"></div>
+  <button id="s3-next" class="btn ghost" hidden>Show the numbers. Next</button>
+</section>
+
+<section id="s4" class="step" aria-labelledby="s4-h" hidden>
+  <p class="eyebrow">4 · Measured</p>
+  <h2 id="s4-h" tabindex="-1">First time versus repeat, all <span data-bind="hook.groups">…</span> groups.</h2>
+  <div id="s4-out"></div>
+  <p class="note">Measured on synthetic tickets with rule-based agents, local memory and a simulated approval. These count what the agents ask and do on this data. They are not real-customer results or time saved.</p>
+  <button id="s4-next" class="btn ghost">What if it goes wrong? Next</button>
+</section>
+
+<section id="s5" class="step" aria-labelledby="s5-h" hidden>
+  <p class="eyebrow">5 · Failure cases</p>
+  <h2 id="s5-h" tabindex="-1">When memory has nothing safe to offer, the agent says so.</h2>
+  <button id="s5-run" class="btn">Run the three failure cases</button>
+  <div id="s5-out" class="out" role="status" aria-live="polite"></div>
+  <div id="prove" class="card" hidden>
+    <p class="label">Check it yourself</p>
+    <p><code>npm run prove</code></p>
+    <p class="note">No API key, no network. Every claim above is checked in code.</p>
+  </div>
+</section>
+
+</main>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

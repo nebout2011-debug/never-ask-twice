@@ -1,0 +1,15 @@
+{
+  "name": "never-ask-twice",
+  "version": "0.1.0",
+  "description": "Never Ask Twice: a repeat customer should never explain the same problem twice.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "prove": "node scripts/prove.mjs",
+    "demo": "node scripts/demo.mjs",
+    "demo:web": "node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
