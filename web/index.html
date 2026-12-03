@@ -13,10 +13,17 @@
 <section id="hook" aria-labelledby="hook-h">
   <p class="eyebrow">Never Ask Twice</p>
   <h1 id="hook-h">A repeat customer never explains the same problem twice.</h1>
-  <p class="big"><span class="num" data-bind="hook.first">…</span> questions the first time.<br><span class="num accent" data-bind="hook.repeat">…</span> on the repeat.</p>
+  <p class="duo">
+    <span class="blk"><span class="num" data-bind="hook.first">…</span> <span class="cap">questions the first time.</span></span>
+    <span class="link" aria-hidden="true"></span>
+    <span class="blk r"><span class="num accent" data-bind="hook.repeat">…</span> <span class="cap">on the repeat.</span></span>
+  </p>
   <p class="note" id="hook-note">Measured by code across <span data-bind="hook.groups">…</span> repeated-issue groups in <span data-bind="hook.tickets">…</span> synthetic tickets, with rule-based agents. Not real customers.</p>
   <button id="start" class="btn" disabled>Watch it happen</button>
   <noscript><p class="note">This demo needs JavaScript. It runs fully offline, nothing leaves your machine.</p></noscript>
+  <ol class="flow" aria-label="Three agents connected by one shared memory">
+    <li>Intake</li><li class="mem">Shared memory</li><li>Dispatch</li><li>Follow-up</li>
+  </ol>
 </section>
 
 <section id="s1" class="step" aria-labelledby="s1-h" hidden>

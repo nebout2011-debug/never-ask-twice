@@ -21,6 +21,7 @@ function ticketCard(t, note) {
 }
 function dl(pairs) { const d = el('dl'); pairs.forEach(([k, v]) => { d.append(el('dt', '', k), el('dd', '', v)); }); return d; }
 const say = (box, ...nodes) => box.replaceChildren(...nodes);
+const nums = (a, b) => { const n = el('p', 'n'); n.append(el('span', 'a', String(a)), ' → ', el('span', 'b', String(b))); return n; };
 
 async function main() {
   const tickets = (await (await fetch('/data/tickets.json')).json()).tickets;
@@ -79,7 +80,7 @@ async function main() {
     const out = $('s4-out'); out.replaceChildren();
     const cmp = el('div', 'cmp');
     for (const [label, a, b] of [['questions', t.firstQuestions, t.repeatQuestions], ['steps', t.firstSteps, t.repeatSteps]]) {
-      const c = el('div', 'card'); c.append(el('p', 'label', `${label} in total`), el('p', 'n', `${a} → ${b}`), el('p', '', `${a - b} fewer (${pct(a, b)}%)`));
+      const c = el('div', 'card'); c.append(el('p', 'label', `${label} in total`), nums(a, b),el('p', '', `${a - b} fewer (${pct(a, b)}%)`));
       const bar = (n, cls) => { const w = el('div', 'bar ' + cls); const s = el('span'); w.append(s); requestAnimationFrame(() => { s.style.width = (n / a) * 100 + '%'; }); return w; };
       const lg = el('p', 'legend'); const k1 = el('span', 'k'), k2 = el('span', 'k'); k1.append(el('span', 'dot'), 'first time'); k2.append(el('span', 'dot r'), 'repeat'); lg.append(k1, k2);
       c.append(bar(a, ''), bar(b, 'r'), lg);
